@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useCallback } from "react";
 import { baseUrl } from "../baseUrl";
 
 // Step 1 :- Create Context
@@ -11,7 +11,7 @@ function AppContextProvider({ children }) {
   const [totalPages, setTotalPages] = useState(null);
 
   // filling up data
-  async function fetchBlogPost(page = 1) {
+  const fetchBlogPost = useCallback(async (page = 1) => {
     setLoading(true);
     let url = `${baseUrl}?page=${page}`
 
@@ -31,7 +31,7 @@ function AppContextProvider({ children }) {
       setTotalPages(null);
     }
     setLoading(false);
-  }
+  }, []);
 
   function handlePageChange(page) {
     setPage(page);
